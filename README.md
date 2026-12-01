@@ -1,6 +1,6 @@
-# RT-DETR RK3588 部署 v4.2
+# DETR-on-RK3588 v4.2
 
-RK3588 上的 RT-DETR 部署工程：原生 GridSample（GPU）+ C++ 多实例流水线。
+RK3588 上的 DETR 家族部署工程：RT-DETR（原生 GridSample + C++ 多实例流水线），并集成 DEIMv2 / D-FINE / RF-DETR。
 
 一套代码、两种部署配置：
 
