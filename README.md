@@ -1,4 +1,4 @@
-# RT-DETR RK3588 部署 v4.1
+# RT-DETR RK3588 部署 v4.2
 
 RK3588 上的 RT-DETR 部署工程：原生 GridSample（GPU）+ C++ 多实例流水线。
 
@@ -19,6 +19,37 @@ RK3588 上的 RT-DETR 部署工程：原生 GridSample（GPU）+ C++ 多实例�
                   -i uav.jpg -n 4 -p 2 -P 2 --cores split
 ```
 
+## v4.2 新增：DETR 家族（DEIMv2 / D-FINE / RF-DETR）
+
+新增一套统一 Python 运行时 `python/detr/`，一条命令切换 8 个模型（RT-DETR 两个配置不变）：
+
+| 模型 | 主干 | 参数量 | COCO AP | 输入 | 单帧 | 峰值吞吐 | 体积 |
+|---|---|---|---|---|---|---|---|
+| DEIMv2-N | HGNetv2-B0 | 3.6M | 43.0 | 640 | 72 ms | 45.7 FPS（12 线程） | 9.7 MB |
+| **DEIMv2-Pico** | HGNetv2-P | 1.5M | 38.5 | 640 | **51 ms** | **69.2 FPS** | 6.3 MB |
+| DEIMv2-Femto | HGNetv2-F | 0.96M | 31.0 | 416 | 40 ms | — | 4.6 MB |
+| DEIMv2-Atto | HGNetv2-A | 0.49M | 23.8 | 320 | 25 ms | 37–42 FPS | 4.2 MB |
+| D-FINE-N | HGNetv2-B0 | 3.75M | 42.8 | 640 | 70.5 ms | 41.0 FPS（12 线程） | 10.1 MB |
+| D-FINE-S | HGNetv2-B0 | 9.45M | 48.5 | 640 | 150 ms | — | 28 MB |
+| RF-DETR-Nano | DINOv2 ViT-S | ~30M | — | 384 | 182 ms | — | 64 MB |
+
+模型文件不入库（`*.rknn` 在 .gitignore 里），放到仓库根的 `models/` 目录（见 `models/README.md`）。
+
+```bash
+# 列出全部模型
+python3 python/detr/infer.py --list
+
+# 单图 / 视频
+python3 python/detr/infer.py --model deimv2-n    --image uav.jpg
+python3 python/detr/infer.py --model deimv2-pico --video cars.mp4 --out out.mp4
+
+# 延迟 / 多线程吞吐
+python3 python/detr/bench.py --model dfine-n     --repeat 20
+python3 python/detr/bench.py --model deimv2-pico --workers 12
+```
+
+> DEIMv2 / D-FINE 均为 "backbone+encoder INT8 + decoder FP16" 拆分部署；
+> Atto 为单模型 FP16；RF-DETR 为 DINOv2 主干单模型（布局开销大，不推荐）。
 ## 核心结果（FP16 单模型）
 
 | 指标 | 数值 |
@@ -98,6 +129,7 @@ ONNX 输出与 PyTorch 逐位相同；板上 decoder 与 PyTorch 高置信 query
 │   ├── export/           ONNX 导出（含注意力重写）
 │   ├── quantize/         ONNX → RKNN
 │   ├── runtime/          Python 推理入口（回退/对照，300 query）
+│   ├── detr/             DETR 家族统一运行时（DEIMv2 / D-FINE / RF-DETR / RT-DETR）
 │   ├── benchmark/        板端基准、多实例、帧分布
 │   ├── evaluation/       PyTorch 参考输出与一致性对比
 │   └── deploy/           上传、启动器
