@@ -15,11 +15,11 @@
 |---|---|---|
 | DEIMv2-N | 72 ms | 45.7 FPS（12 线程） |
 | DEIMv2-Pico | **51 ms** | **69.2 FPS** |
-| DEIMv2-Femto | 40 ms | — |
-| DEIMv2-Atto | 25 ms | 37–42 FPS |
+| DEIMv2-Femto | 40 ms | 121.2 FPS（12 线程） |
+| DEIMv2-Atto | 25 ms | 155.8 FPS（6 线程） |
 | D-FINE-N | 70.5 ms | 41.0 FPS |
-| D-FINE-S | 150 ms | — |
-| RF-DETR-Nano | 182 ms | — |
+| D-FINE-S | 150 ms | 18.8 FPS（12 线程） |
+| RF-DETR-Nano | 182 ms | 10.7 FPS（3 线程） |
 
 ## 说明
 

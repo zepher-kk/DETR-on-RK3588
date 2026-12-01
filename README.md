@@ -27,11 +27,11 @@ RK3588 上的 DETR 家族部署工程：RT-DETR（原生 GridSample + C++ 多实
 |---|---|---|---|---|---|---|---|
 | DEIMv2-N | HGNetv2-B0 | 3.6M | 43.0 | 640 | 72 ms | 45.7 FPS（12 线程） | 9.7 MB |
 | **DEIMv2-Pico** | HGNetv2-P | 1.5M | 38.5 | 640 | **51 ms** | **69.2 FPS** | 6.3 MB |
-| DEIMv2-Femto | HGNetv2-F | 0.96M | 31.0 | 416 | 40 ms | — | 4.6 MB |
-| DEIMv2-Atto | HGNetv2-A | 0.49M | 23.8 | 320 | 25 ms | 37–42 FPS | 4.2 MB |
+| DEIMv2-Femto | HGNetv2-F | 0.96M | 31.0 | 416 | 40 ms | 121.2 FPS（12 线程） | 4.6 MB |
+| DEIMv2-Atto | HGNetv2-A | 0.49M | 23.8 | 320 | 25 ms | 155.8 FPS（6 线程） | 4.2 MB |
 | D-FINE-N | HGNetv2-B0 | 3.75M | 42.8 | 640 | 70.5 ms | 41.0 FPS（12 线程） | 10.1 MB |
-| D-FINE-S | HGNetv2-B0 | 9.45M | 48.5 | 640 | 150 ms | — | 28 MB |
-| RF-DETR-Nano | DINOv2 ViT-S | ~30M | — | 384 | 182 ms | — | 64 MB |
+| D-FINE-S | HGNetv2-B0 | 9.45M | 48.5 | 640 | 150 ms | 18.8 FPS（12 线程） | 28 MB |
+| RF-DETR-Nano | DINOv2 ViT-S | ~30M | — | 384 | 182 ms | 10.7 FPS（3 线程） | 64 MB |
 
 模型文件不入库（`*.rknn` 在 .gitignore 里），放到仓库根的 `models/` 目录（见 `models/README.md`）。
 
